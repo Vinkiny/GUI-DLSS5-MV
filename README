@@ -1,4 +1,4 @@
-基于https://github.com/JDui/GUI-DLSS5修改，添加导入blender mv数据接口
+基于 https://github.com/JDui/GUI-DLSS5 修改，添加导入blender mv数据接口
 DLSS5 测试包使用说明
 
 这是测试包，不含 Python 和 Blender。仅在 Blender 5.3 与本机环境完成两帧生成和清单检查；尚未验证其他电脑及 GUI 完整视频导出。NVIDIA 光流和 CPU DIS 需要额外依赖和设备，未在此包完成验证。
