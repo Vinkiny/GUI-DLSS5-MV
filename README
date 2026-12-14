@@ -1,0 +1,24 @@
+基于https://github.com/JDui/GUI-DLSS5修改，添加导入blender mv数据接口
+DLSS5 测试包使用说明
+
+这是测试包，不含 Python 和 Blender。仅在 Blender 5.3 与本机环境完成两帧生成和清单检查；尚未验证其他电脑及 GUI 完整视频导出。NVIDIA 光流和 CPU DIS 需要额外依赖和设备，未在此包完成验证。
+
+1. 安装 Blender 5.3 和 Python。用 PowerShell 检查依赖，替换 Python 路径：
+& "C:\Python路径\python.exe" -c "import numpy, OpenEXR, OpenImageIO; print('OK')"
+缺少时可运行：
+& "C:\Python路径\python.exe" -m pip install numpy OpenEXR OpenImageIO
+CPU DIS 和 NVIDIA 光流另需兼容的 OpenCV；硬件光流还需要支持的 NVIDIA 驱动和设备。
+
+2. 在本目录打开 PowerShell，替换各路径（输出目录必须不存在）：
+& "C:\Python路径\python.exe" .\export_truth.py --blender "C:\Blender路径\blender.exe" --blend "D:\场景\场景.blend" --output "D:\导出\新目录"
+可附加 --start 1 --end 2 进行短片测试。场景必须包含相机，外部资产必须完整。生成结果在输出目录的 package 中，JSON、color、mv 必须一起保存。
+
+3. 在同一个 PowerShell 设置 Python 并启动：
+$env:DLSS5_DIS_PYTHON = "C:\Python路径\python.exe"
+& .\GUI-DLSS5\run.bat --check
+& .\GUI-DLSS5\run.bat
+
+4. GUI 中导入 RGB + MV，选择 package\blender-mv.json。导出采用原尺寸、单次渲染、强度大于零及外部 MV。预览不验证外部 MV。
+
+此工具不保存原 blend。EXR Vector 生成的运动向量在遮挡、透明等区域存在适用限制；成功导入不代表画质或运动方向已验证。分发第三方 DLL、模型和 FFmpeg 前请确认各自许可。
+
