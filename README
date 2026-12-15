@@ -20,5 +20,5 @@ $env:DLSS5_DIS_PYTHON = "C:\Python路径\python.exe"
 
 4. GUI 中导入 RGB + MV，选择 package\blender-mv.json。导出采用原尺寸、单次渲染、强度大于零及外部 MV。预览不验证外部 MV。
 
-此工具不保存原 blend。EXR Vector 生成的运动向量在遮挡、透明等区域存在适用限制；成功导入不代表画质或运动方向已验证。分发第三方 DLL、模型和 FFmpeg 前请确认各自许可。
+此工具不保存原 blend。EXR Vector 生成的运动向量在遮挡、透明等区域存在适用限制；成功导入不代表画质或运动方向已验证。
 
