@@ -1,4 +1,5 @@
 基于 https://github.com/JDui/GUI-DLSS5 修改，添加导入blender mv数据接口
 
+2026/12/17更新：
 直接前往Releases下载压缩包
 GUI-DLSS5目录下配置python路径，新建python-path.txt，写入可用的 python.exe 的完整路径。
